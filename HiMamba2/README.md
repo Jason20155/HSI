@@ -1,10 +1,26 @@
 # HiMamba2
 
+[![IEEE JSTARS 2026](https://img.shields.io/badge/IEEE%20JSTARS-2026-175A92)](https://doi.org/10.1109/JSTARS.2026.3677226)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **HiMamba2: Hierarchical State Space Modeling With Linear Complexity for Hyperspectral Image Classification**  
 J. Liao and L. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3677226) · [Model source](HiMamba2.py)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3677226) · [Model source](HiMamba2.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Standalone PyTorch classifier for hyperspectral patches. No datasets, training pipeline or pretrained weights are included.
+## Overview
+
+HiMamba2 processes a hyperspectral patch at two resolutions. The first stage retains individual pixel positions, while the second works on a shorter sequence with more channels per position. This lets the deeper stage aggregate context without carrying every fine spatial detail through all of its layers. The decoder restores the original resolution and combines the result with features from the first stage. A single prediction head then supports two uses: assigning a class to the center pixel or returning class scores for every pixel in the patch.
+
+## Key Contributions
+
+- Gather complementary spatial detail with three parallel convolution sizes before sequence modeling.
+- Use four full-resolution and six reduced-resolution Mamba2 layers with channel and spatial attention.
+- Fuse upsampled context with early features to recover pixel-level predictions.
+
+**Release scope.** Standalone PyTorch classifier for hyperspectral patches. No datasets, training pipeline or pretrained weights are included.
 
 ## Network Architecture
 

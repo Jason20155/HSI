@@ -1,10 +1,26 @@
 # BACA-Net
 
+[![All Earth 2025](https://img.shields.io/badge/All%20Earth-2025-175A92)](https://doi.org/10.1080/27669645.2025.2593196)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **BACA-Net: A Band-Adaptive Collaborative Attention Network for Hyperspectral Image Classification**  
 J. Liao, L. Wang, Y. Han · All Earth, 2025  
-[Paper](https://doi.org/10.1080/27669645.2025.2593196) · [Model source](BACANet.py)
+[Paper](https://doi.org/10.1080/27669645.2025.2593196) · [Model source](BACANet.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `BACANet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+BACA-Net lets different locations in a patch draw on different combinations of evidence. A pixel inside a uniform region may benefit from its immediate neighbors, while one near a boundary may need information from elsewhere in the patch. Three parallel attention branches examine the whole patch, a local neighborhood and the feature channels. Band statistics provide a second cue for selecting information. The model then learns how the branches interact at each position, retaining the original features alongside the result for classification.
+
+## Key Contributions
+
+- Compare patch-wide spatial attention with a local neighborhood and a channel view in parallel.
+- Use the mean, root mean square and maximum to adapt the gate to each band.
+- Predict a three-by-three interaction matrix at each position to mix the branch responses.
+
+**Release scope.** Copy `BACANet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 

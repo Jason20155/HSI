@@ -1,10 +1,26 @@
 # HDP-Net
 
+[![Annals of GIS 2026](https://img.shields.io/badge/Annals%20of%20GIS-2026-175A92)](https://doi.org/10.1080/19475683.2026.2613159)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **HDP-Net: a hyperspectral deterministic-probabilistic dual attention network for hyperspectral image classification**  
 J. Liao, L. Wang · Annals of GIS, 2026  
-[Paper](https://doi.org/10.1080/19475683.2026.2613159) · [Model source](HDPNet.py)
+[Paper](https://doi.org/10.1080/19475683.2026.2613159) · [Model source](HDPNet.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `HDPNet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+HDP-Net keeps two interpretations of a hyperspectral patch separate until the model has extracted features from each. One path selects responses independently. The other distributes attention across competing responses. Each path first learns its own transformation of the input bands, so the two mechanisms need not score identical features. The model then pools information from both paths to decide which channels matter for this patch. Unlike a single blend of attention maps, this design allows the contribution of each path to vary across channels.
+
+## Key Contributions
+
+- Learn separate band projections for deterministic and probabilistic attention.
+- Control branch strength with learned scales and adjust the concentration of probabilistic weights with temperature.
+- Use a pooled descriptor of both branches to recalibrate channels before projection.
+
+**Release scope.** Copy `HDPNet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 

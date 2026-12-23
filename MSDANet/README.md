@@ -1,10 +1,26 @@
 # MSDANet
 
+[![CJRS 2025](https://img.shields.io/badge/CJRS-2025-175A92)](https://doi.org/10.1080/07038992.2025.2551533)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **MSDANet: A Multiscale Dual-Channel Spatial Attention Network with Depthwise Separable Convolution for Hyperspectral Image Classification**  
 J. Liao, L. Wang · Canadian Journal of Remote Sensing, 2025  
-[Paper](https://doi.org/10.1080/07038992.2025.2551533) · [Model source](MSDANet.py)
+[Paper](https://doi.org/10.1080/07038992.2025.2551533) · [Model source](MSDANet.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `MSDANet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+MSDANet combines two ways of looking at a hyperspectral patch. One examines how feature channels vary, using both average responses and frequency information. The other identifies locations that stand out across channels. A residual connection preserves the input to this attention step. The network then examines the refined features at several spatial scales, from individual pixels to relationships between distant positions. All five branches feed a common projection, so the classifier can draw on both fine spatial detail and the wider arrangement of the scene.
+
+## Key Contributions
+
+- Combine average responses and Fourier magnitudes when estimating channel importance.
+- Pair spatial attention with depthwise separable filtering to separate spatial processing from channel mixing.
+- Fuse pointwise, local, stacked, dilated and nonlocal branches in one projection.
+
+**Release scope.** Copy `MSDANet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 

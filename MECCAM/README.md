@@ -1,10 +1,26 @@
 # MECCAM
 
+[![Measurement 2026](https://img.shields.io/badge/Measurement-2026-175A92)](https://doi.org/10.1016/j.measurement.2025.119777)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **MECCAM: Multi-Dimensional Enhancement Through Cascaded Collaborative Attention Mechanism for Hyperspectral Image Classification**  
 J. Liao, L. Wang · Measurement, 2026  
-[Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py)
+[Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `MECCAM.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+MECCAM asks three related questions about a hyperspectral patch: which feature channels carry useful evidence, where that evidence occurs, and which bands should influence the prediction. The model answers them in sequence. Channel relationships shape the input to spatial attention, and the resulting spatial features help determine spectral weights. A feedback path also brings the original measurements into this last decision. This gives the spectral gate access to information that earlier attention stages may have suppressed, without sending three separate attention outputs to the classifier.
+
+## Key Contributions
+
+- Build a channel relationship matrix from globally pooled descriptors.
+- Use depthwise filtering and spatial mean and maximum maps to locate informative regions.
+- Learn how much of the original input to retain when conditioning the spectral gate.
+
+**Release scope.** Copy `MECCAM.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Linux installation
 

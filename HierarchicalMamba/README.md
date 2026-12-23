@@ -1,10 +1,26 @@
 # HierarchicalMamba
 
+[![IEEE TGRS 2026](https://img.shields.io/badge/IEEE%20TGRS-2026-175A92)](https://doi.org/10.1109/TGRS.2026.3658667)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **A Multiscale State Space Model With Dual Transitions for Hyperspectral Image Classification**  
 J. Liao and L. Wang · IEEE Transactions on Geoscience and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/TGRS.2026.3658667) · [Model source](HierarchicalMamba.py)
+[Paper](https://doi.org/10.1109/TGRS.2026.3658667) · [Model source](HierarchicalMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-This model-only release classifies hyperspectral patches. Copy `HierarchicalMamba.py` into your project. It includes the backbone and classifier, not datasets, pretrained weights or a training pipeline.
+## Overview
+
+HierarchicalMamba builds a patch representation through three levels of feature refinement. At each level, parallel projections offer different transformations of the same input. The model learns their relative weights and uses channel attention to select useful responses. A second part of the design applies the same transition matrix twice to each token, with a gate between the two applications. The hierarchy therefore comes from successive processing levels and their residual connections. The two transitions operate within a token rather than advancing a recurrent state across neighboring pixels.
+
+## Key Contributions
+
+- Learn a normalized mixture of three parallel feature projections at each level.
+- Reuse a transition matrix around a gated projection back to the feature space.
+- Preserve information through residual connections within and across levels.
+
+**Release scope.** This model-only release classifies hyperspectral patches. Copy `HierarchicalMamba.py` into your project. It includes the backbone and classifier, not datasets, pretrained weights or a training pipeline.
 
 ## Linux installation
 

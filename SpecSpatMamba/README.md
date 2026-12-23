@@ -1,10 +1,26 @@
 # SpecSpatMamba
 
+[![EJRS 2025](https://img.shields.io/badge/EJRS-2025-175A92)](https://doi.org/10.1016/j.ejrs.2025.10.001)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **SpecSpatMamba: An efficient hyperspectral image classification method integrating spectral-spatial dual-path and state space model**  
 J. Liao, L. Wang · The Egyptian Journal of Remote Sensing and Space Sciences, 2025  
-[Paper](https://doi.org/10.1016/j.ejrs.2025.10.001) · [Model source](SpecSpatMamba.py)
+[Paper](https://doi.org/10.1016/j.ejrs.2025.10.001) · [Model source](SpecSpatMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `SpecSpatMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+SpecSpatMamba separates the question of what a pixel contains from the question of how it relates to nearby pixels. A pointwise projection mixes the bands at each location, while a spatial convolution examines a neighborhood. The two representations come together before the sequence blocks, so each block receives both kinds of evidence. Within a block, local filtering complements a state projection applied separately to each token. A learned scale controls the size of the change that the block adds to its input.
+
+## Key Contributions
+
+- Extract spectral and spatial features with parallel pointwise and three-by-three convolutions.
+- Fuse both views before the sequence blocks instead of running two full encoders.
+- Learn the residual update strength from an initial value of 0.8.
+
+**Release scope.** Copy `SpecSpatMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 

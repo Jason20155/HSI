@@ -1,10 +1,26 @@
 # DepthwiseMamba
 
+[![Measurement 2026](https://img.shields.io/badge/Measurement-2026-175A92)](https://doi.org/10.1016/j.measurement.2026.121238)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **DepthwiseMamba: a depthwise separable state space model for hyperspectral image classification**  
 J. Liao, L. Wang · Measurement, 2026  
-[Paper](https://doi.org/10.1016/j.measurement.2026.121238) · [Model source](DepthwiseMamba.py)
+[Paper](https://doi.org/10.1016/j.measurement.2026.121238) · [Model source](DepthwiseMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `DepthwiseMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+DepthwiseMamba divides a pixel representation into groups so that different subsets of channels can learn different local patterns. Within a group, two depthwise filters look at shorter and longer neighborhoods in the pixel sequence. The model learns how to combine their responses and which channels to emphasize. A separate state calculation transforms each token without scanning across the patch. The distinction between these operations makes it clear where neighboring pixels interact and how their information reaches the pooled patch classifier.
+
+## Key Contributions
+
+- Partition the feature channels into eight groups for separate processing.
+- Mix depthwise filters of lengths three and five and recalibrate their channel responses.
+- Combine local filtering with a gated state projection that operates independently at each token.
+
+**Release scope.** Copy `DepthwiseMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Linux installation
 

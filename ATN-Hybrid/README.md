@@ -1,10 +1,26 @@
 # ATN-Hybrid
 
+[![GSIS 2026](https://img.shields.io/badge/GSIS-2026-175A92)](https://doi.org/10.1080/10095020.2025.2541876)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **ATN-Hybrid: a hybrid attention network with deterministic-probabilistic mechanism for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · Geo-Spatial Information Science, 2026  
-[Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py)
+[Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `ATNHybrid.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+ATN-Hybrid explores what happens when an attention mechanism can both select several features independently and make them compete for a fixed share of attention. Independent gates can keep multiple strong responses, whereas a normalized distribution emphasizes their relative strength. The model learns a single mixing coefficient that balances these two behaviors before applying attention to the input. A final projection sees the original features together with their weighted counterparts. This lets the classifier use the measured signal even when the combined attention map assigns it a low weight.
+
+## Key Contributions
+
+- Apply sigmoid gates independently to retain simultaneous responses.
+- Use temperature to control how sharply softmax concentrates attention.
+- Blend the two maps before feature weighting and preserve the unweighted input during fusion.
+
+**Release scope.** Copy `ATNHybrid.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 

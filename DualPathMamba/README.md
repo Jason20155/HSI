@@ -1,10 +1,26 @@
 # DualPathMamba
 
+[![IJRS 2025](https://img.shields.io/badge/IJRS-2025-175A92)](https://doi.org/10.1080/01431161.2025.2551289)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **DualPathmamba: a dual-path state space model for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · International Journal of Remote Sensing, 2025  
-[Paper](https://doi.org/10.1080/01431161.2025.2551289) · [Model source](DualPathMamba.py)
+[Paper](https://doi.org/10.1080/01431161.2025.2551289) · [Model source](DualPathMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `DualPathMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+DualPathMamba turns a patch into a sequence with one token per pixel. Each block processes that sequence in two ways. A depthwise convolution gathers information from nearby positions in the flattened order, while a state projection transforms each token using its own learned time step. The two paths meet before a gate controls the update. This distinction matters when reading the code: the convolution mixes neighboring tokens, but the state calculation does not carry a recurrent hidden state from one pixel to the next.
+
+## Key Contributions
+
+- Represent each pixel by a projected spectrum while retaining its position in row-major order.
+- Pair local sequence filtering with time-dependent state projections at each token.
+- Gate the sum of both paths before the residual update.
+
+**Release scope.** Copy `DualPathMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Linux installation
 

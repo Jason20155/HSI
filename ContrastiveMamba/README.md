@@ -1,10 +1,26 @@
 # ContrastiveMamba
 
+[![Applied Soft Computing 2027](https://img.shields.io/badge/Applied%20Soft%20Computing-2027-175A92)](https://doi.org/10.1016/j.asoc.2026.116983)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **ContrastiveMamba: A contrastive state space model for hyperspectral image classification**  
 J. Liao, G. Zhao · Applied Soft Computing, 2027  
-[Paper](https://doi.org/10.1016/j.asoc.2026.116983) · [Model source](ContrastiveMamba.py)
+[Paper](https://doi.org/10.1016/j.asoc.2026.116983) · [Model source](ContrastiveMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `ContrastiveMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+ContrastiveMamba creates two views of a patch inside each block. Separate encoders produce the views, and a shared state-space module processes both. During training, a contrastive objective encourages the two descriptors of the same patch to agree while distinguishing them from descriptors of other patches in the batch. This signal reaches all six blocks alongside the classification loss. At inference, the model still uses both encoders. It averages their outputs for the residual update without computing the contrastive projections or requiring a batch of comparison examples.
+
+## Key Contributions
+
+- Share the state-space parameters across two independently encoded views within each block.
+- Apply a symmetric instance-level contrastive objective to pooled descriptors at six depths.
+- Retain both feature paths at inference while leaving the contrastive heads out of prediction.
+
+**Release scope.** Copy `ContrastiveMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Linux installation
 

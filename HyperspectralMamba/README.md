@@ -1,10 +1,28 @@
 # HyperspectralMamba
 
+[![Remote Sensing 2025](https://img.shields.io/badge/Remote%20Sensing-2025-175A92)](https://doi.org/10.3390/rs17152577)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **HyperspectralMamba: A Novel State Space Model Architecture for Hyperspectral Image Classification**  
 J. S. Liao, L. G. Wang · Remote Sensing, 2025  
-[Paper](https://doi.org/10.3390/rs17152577) · [Model source](HyperspectralMamba.py)
+[Paper](https://doi.org/10.3390/rs17152577) · [Model source](HyperspectralMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `HyperspectralMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+HyperspectralMamba addresses the problem of identifying useful spectral information when many bands have similar responses. The paper models dependencies along the spectrum and combines a state-space path with a convolutional path. The two paths play different roles: one transforms features through a compact state representation, while the other detects local patterns. An attention mechanism adjusts the contribution of the state features before the two outputs are added in the code. The sequence axis is important for interpreting which measurements the convolution treats as neighbors.
+
+## Key Contributions
+
+- Combine state features and local convolutional features in parallel within each block.
+- Recalibrate the state branch before addition, following the order in Equations 5–7.
+- Model the ordered bands of each pixel with a recurrent state in the spectral formulation.
+
+**Sequence axis.** The paper describes recurrence along wavelengths. This release instead uses token-wise state projections on a sequence of spatial positions.
+
+**Release scope.** Copy `HyperspectralMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 

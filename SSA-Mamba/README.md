@@ -1,10 +1,26 @@
 # SSA-Mamba
 
+[![IEEE JSTARS 2026](https://img.shields.io/badge/IEEE%20JSTARS-2026-175A92)](https://doi.org/10.1109/JSTARS.2026.3654346)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB)
+![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C)
+![CUDA 11.8 installation](https://img.shields.io/badge/CUDA-11.8-568203)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-00796B)](../LICENSE)
+
 **SSA-Mamba: Spatial-spectral attentive state space model for hyperspectral image classification**  
 J. Liao, L. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3654346) · [Model source](SSAMamba.py)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3654346) · [Model source](SSAMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
-Copy `SSAMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+## Overview
+
+SSA-Mamba uses spatial context to decide which spectral features to retrieve. Two independent state-space streams read the same sequence of pixel positions but develop different representations. The spatial stream forms a query for each position, and the spectral stream supplies the keys and values used to answer it. This directional exchange lets a location draw on spectral evidence from elsewhere in the patch. A gate and channel attention refine the retrieved information before the block returns it to the residual path.
+
+## Key Contributions
+
+- Maintain separate recurrent states for the two views of the pixel sequence.
+- Direct cross-attention from spatial queries to spectral keys and values.
+- Combine gated feature selection with channel recalibration before the residual update.
+
+**Release scope.** Copy `SSAMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
 ## Network Architecture
 
