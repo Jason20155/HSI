@@ -8,7 +8,7 @@
 
 **HyperspectralMamba: A Novel State Space Model Architecture for Hyperspectral Image Classification**  
 J. S. Liao, L. G. Wang · Remote Sensing, 2025  
-[Paper](https://doi.org/10.3390/rs17152577) · [Model source](HyperspectralMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.3390/rs17152577) · [Model source](HyperspectralMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -28,9 +28,23 @@ HyperspectralMamba addresses the problem of identifying useful spectral informat
 
 [![HyperspectralMamba: Dual-stream state-space and convolution paths with band-adaptive recalibration](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.3390/rs17152577) by Jianshang Liao and Liguo Wang. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of HyperspectralMamba.**
+
+[Source](https://doi.org/10.3390/rs17152577) · J. Liao & L. Wang · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
 
 The published figure shows recalibration after fusion. The code applies it to the state branch before addition.
+
+## Published results
+
+The [paper](https://doi.org/10.3390/rs17152577) reports the following results for HyperspectralMamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 10% | 95.31 | 90.10 | 94.65 | 1 |
+| Pavia University | 5% | 98.60 | 97.96 | 98.14 | 2 |
+| Salinas Valley | 5% | 96.40 | 98.44 | 95.99 | 3 |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

@@ -8,7 +8,7 @@
 
 **DepthwiseMamba: a depthwise separable state space model for hyperspectral image classification**  
 J. Liao, L. Wang · Measurement, 2026  
-[Paper](https://doi.org/10.1016/j.measurement.2026.121238) · [Model source](DepthwiseMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.measurement.2026.121238) · [Model source](DepthwiseMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -21,6 +21,19 @@ DepthwiseMamba divides a pixel representation into groups so that different subs
 - Combine local filtering with a gated state projection that operates independently at each token.
 
 **Release scope.** Copy `DepthwiseMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+
+## Published results
+
+The [paper](https://doi.org/10.1016/j.measurement.2026.121238) reports the following results for DepthwiseMamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Houston2013 | 6% | 95.43 | 96.05 | 95.06 | 2 |
+| WHU-Hi-HongHu | 1% | 95.33 | 88.99 | 94.53 | 3 |
+| XiongAn | 0.4% | 96.39 | 89.59 | 95.81 | 4 |
+| Indian Pines | 8% | 96.40 | 93.97 | 95.90 | 5 |
+
+OA = overall accuracy; AA = average class accuracy. The paper also specifies a minimum of 20 samples per class.
 
 ## Linux installation
 

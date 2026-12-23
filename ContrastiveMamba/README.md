@@ -8,7 +8,7 @@
 
 **ContrastiveMamba: A contrastive state space model for hyperspectral image classification**  
 J. Liao, G. Zhao · Applied Soft Computing, 2027  
-[Paper](https://doi.org/10.1016/j.asoc.2026.116983) · [Model source](ContrastiveMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.asoc.2026.116983) · [Model source](ContrastiveMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -21,6 +21,18 @@ ContrastiveMamba creates two views of a patch inside each block. Separate encode
 - Retain both feature paths at inference while leaving the contrastive heads out of prediction.
 
 **Release scope.** Copy `ContrastiveMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+
+## Published results
+
+The [paper](https://doi.org/10.1016/j.asoc.2026.116983) reports the following results for ContrastiveMamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Houston2013 | 5.96% | 96.57 | 96.91 | 96.29 | 1 |
+| WHU-Hi-HanChuan | 2.00% | 95.56 | 91.38 | 94.80 | 2 |
+| Chikusei | 0.48% | 98.73 | 92.81 | 98.54 | 3 |
+
+OA = overall accuracy; AA = average class accuracy. Training shares reflect the actual splits (895, 5,145 and 372 training samples, respectively). Chikusei used a nominal rate of 0.5% with at least ten training samples per class.
 
 ## Linux installation
 

@@ -8,7 +8,7 @@
 
 **DisentangledMamba: Decoupling spectral-spatial dependencies for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3711103) · [Model source](DisentangledMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3711103) · [Model source](DisentangledMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,7 +26,21 @@ DisentangledMamba separates spectral and spatial features while allowing the two
 
 [![DisentangledMamba: Multiscale inputs, disentangled block and recurrent state-space core](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1109/JSTARS.2026.3711103) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of DisentangledMamba.**
+
+[Source](https://doi.org/10.1109/JSTARS.2026.3711103) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
+
+## Published results
+
+The [paper](https://doi.org/10.1109/JSTARS.2026.3711103) reports the following results for DisentangledMamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Houston2013 | 6% | 95.91 | 96.33 | 95.57 | II |
+| XiongAn | 0.4% | 96.03 | 86.81 | 95.39 | III |
+| Pavia University | 3% | 98.81 | 97.81 | 98.43 | IV |
+
+OA = overall accuracy; AA = average class accuracy. For Pavia University, the paper lists 3% for training, 3% for validation and 90% for testing. These add to 96%; only the stated training share is used here.
 
 ## Linux installation
 

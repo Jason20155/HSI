@@ -8,7 +8,7 @@
 
 **HiMamba2: Hierarchical State Space Modeling With Linear Complexity for Hyperspectral Image Classification**  
 J. Liao and L. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3677226) · [Model source](HiMamba2.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3677226) · [Model source](HiMamba2.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,7 +26,21 @@ HiMamba2 processes a hyperspectral patch at two resolutions. The first stage ret
 
 [![HiMamba2: Two Mamba2 stages with downsampling, upsampling and cross-layer fusion](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1109/JSTARS.2026.3677226) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of HiMamba2.**
+
+[Source](https://doi.org/10.1109/JSTARS.2026.3677226) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
+
+## Published results
+
+The [paper](https://doi.org/10.1109/JSTARS.2026.3677226) reports the following results for HiMamba2. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Houston2013 | 6% | 93.40 | 94.12 | 92.86 | I |
+| WHU-Hi-HanChuan | 2% | 93.02 | 87.43 | 91.83 | II |
+| Pavia University | 6% | 97.52 | 95.98 | 96.71 | III |
+
+OA = overall accuracy; AA = average class accuracy. Tables I–III report the main comparison. Table V separately summarizes ten runs.
 
 ## Linux installation
 

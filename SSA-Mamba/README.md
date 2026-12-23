@@ -8,7 +8,7 @@
 
 **SSA-Mamba: Spatial-spectral attentive state space model for hyperspectral image classification**  
 J. Liao, L. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3654346) · [Model source](SSAMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3654346) · [Model source](SSAMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,7 +26,21 @@ SSA-Mamba uses spatial context to decide which spectral features to retrieve. Tw
 
 [![SSA-Mamba: Spatial queries and spectral keys and values in asymmetric cross-attention](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1109/JSTARS.2026.3654346) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of SSA-Mamba.**
+
+[Source](https://doi.org/10.1109/JSTARS.2026.3654346) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
+
+## Published results
+
+The [paper](https://doi.org/10.1109/JSTARS.2026.3654346) reports the following results for SSA-Mamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Houston2013 | 6% | 93.98 | 94.72 | 93.49 | I |
+| WHU-Hi-HongHu | 1% | 93.58 | 85.67 | 91.87 | II |
+| XiongAn | 0.4% | 96.06 | 90.02 | 95.44 | III |
+
+OA = overall accuracy; AA = average class accuracy. The sampling protocol specifies at least 20 training samples per class.
 
 ## Linux installation
 

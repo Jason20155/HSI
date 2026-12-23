@@ -8,7 +8,7 @@
 
 **ATN-Hybrid: a hybrid attention network with deterministic-probabilistic mechanism for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · Geo-Spatial Information Science, 2026  
-[Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,7 +26,22 @@ ATN-Hybrid explores what happens when an attention mechanism can both select sev
 
 [![ATN-Hybrid: Deterministic and probabilistic attention branches followed by feature fusion](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1080/10095020.2025.2541876) by Jianshang Liao and Liguo Wang. © 2025 Wuhan University. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of ATN-Hybrid.**
+
+[Source](https://doi.org/10.1080/10095020.2025.2541876) · J. Liao & L. Wang · © 2025 Wuhan University · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
+
+## Published results
+
+The [paper](https://doi.org/10.1080/10095020.2025.2541876) reports the following results for ATN-Hybrid. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 9% | 96.01 | 93.25 | 95.45 | 1 |
+| Pavia University | 3% | 95.23 | 91.71 | 93.67 | 2 |
+| Kennedy Space Center | 8% | 97.37 | 95.76 | 97.07 | 3 |
+| Salinas Valley | 3% | 95.99 | 97.92 | 95.54 | 4 |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

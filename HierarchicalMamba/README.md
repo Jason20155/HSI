@@ -8,7 +8,7 @@
 
 **A Multiscale State Space Model With Dual Transitions for Hyperspectral Image Classification**  
 J. Liao and L. Wang · IEEE Transactions on Geoscience and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/TGRS.2026.3658667) · [Model source](HierarchicalMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/TGRS.2026.3658667) · [Model source](HierarchicalMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -21,6 +21,20 @@ HierarchicalMamba builds a patch representation through three levels of feature 
 - Preserve information through residual connections within and across levels.
 
 **Release scope.** This model-only release classifies hyperspectral patches. Copy `HierarchicalMamba.py` into your project. It includes the backbone and classifier, not datasets, pretrained weights or a training pipeline.
+
+## Published results
+
+The [paper](https://doi.org/10.1109/TGRS.2026.3658667) reports the following results for HierarchicalMamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 8% | 96.11 | 91.56 | 95.57 | III |
+| Pavia University | 4% | 98.03 | 97.62 | 97.38 | IV |
+| Salinas Valley | 4% | 97.06 | 98.80 | 96.73 | V |
+| Kennedy Space Center | 4% | 95.34 | 91.29 | 94.80 | VI |
+| Houston2018 | 8% | 82.35 | 74.01 | 76.46 | VII |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

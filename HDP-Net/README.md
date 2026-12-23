@@ -8,7 +8,7 @@
 
 **HDP-Net: a hyperspectral deterministic-probabilistic dual attention network for hyperspectral image classification**  
 J. Liao, L. Wang · Annals of GIS, 2026  
-[Paper](https://doi.org/10.1080/19475683.2026.2613159) · [Model source](HDPNet.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/19475683.2026.2613159) · [Model source](HDPNet.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,7 +26,21 @@ HDP-Net keeps two interpretations of a hyperspectral patch separate until the mo
 
 [![HDP-Net: Two attention branches with channel-wise weighting and adaptive fusion](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1080/19475683.2026.2613159) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of HDP-Net.**
+
+[Source](https://doi.org/10.1080/19475683.2026.2613159) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
+
+## Published results
+
+The [paper](https://doi.org/10.1080/19475683.2026.2613159) reports the following results for HDP-Net. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 11% | 96.94 | 94.38 | 96.51 | 1 |
+| Pavia University | 5% | 98.39 | 96.92 | 97.87 | 2 |
+| Salinas Valley | 5% | 97.08 | 98.34 | 96.75 | 3 |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

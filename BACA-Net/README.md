@@ -8,7 +8,7 @@
 
 **BACA-Net: A Band-Adaptive Collaborative Attention Network for Hyperspectral Image Classification**  
 J. Liao, L. Wang, Y. Han · All Earth, 2025  
-[Paper](https://doi.org/10.1080/27669645.2025.2593196) · [Model source](BACANet.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/27669645.2025.2593196) · [Model source](BACANet.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,7 +26,22 @@ BACA-Net lets different locations in a patch draw on different combinations of e
 
 [![BACA-Net: Three attention modules connected by a band-adaptive interaction matrix](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1080/27669645.2025.2593196) by Jianshang Liao, Liguo Wang and Yuqi Han. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of BACA-Net.**
+
+[Source](https://doi.org/10.1080/27669645.2025.2593196) · J. Liao, L. Wang & Y. Han · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
+
+## Published results
+
+The [paper](https://doi.org/10.1080/27669645.2025.2593196) reports the following results for BACA-Net. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 8% | 93.21 | 94.36 | 92.29 | 1 |
+| Pavia University | 3% | 96.47 | 94.18 | 95.29 | 2 |
+| Salinas Valley | 3% | 96.54 | 98.34 | 96.15 | 3 |
+| Houston2013 | 5% | 93.13 | 93.46 | 92.58 | 4 |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

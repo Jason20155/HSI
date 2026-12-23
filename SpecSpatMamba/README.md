@@ -8,7 +8,7 @@
 
 **SpecSpatMamba: An efficient hyperspectral image classification method integrating spectral-spatial dual-path and state space model**  
 J. Liao, L. Wang · The Egyptian Journal of Remote Sensing and Space Sciences, 2025  
-[Paper](https://doi.org/10.1016/j.ejrs.2025.10.001) · [Model source](SpecSpatMamba.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.ejrs.2025.10.001) · [Model source](SpecSpatMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,9 +26,24 @@ SpecSpatMamba separates the question of what a pixel contains from the question 
 
 [![SpecSpatMamba: Spectral and spatial inputs, stacked blocks and the internal dual-path block](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1016/j.ejrs.2025.10.001) by Jianshang Liao and Liguo Wang. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of SpecSpatMamba.**
+
+[Source](https://doi.org/10.1016/j.ejrs.2025.10.001) · J. Liao & L. Wang · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
 
 The figure labels the stack depth as 6. The released classifier uses 24 blocks.
+
+## Published results
+
+The [paper](https://doi.org/10.1016/j.ejrs.2025.10.001) reports the following results for SpecSpatMamba. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 10% | 95.11 | 92.33 | 94.43 | 1 |
+| Pavia University | 5% | 98.61 | 98.04 | 98.16 | 2 |
+| Salinas Valley | 5% | 96.97 | 98.33 | 96.63 | 3 |
+| Houston2013 | 5% | 91.48 | 91.80 | 90.78 | 4 |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

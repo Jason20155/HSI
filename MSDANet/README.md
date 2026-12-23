@@ -8,7 +8,7 @@
 
 **MSDANet: A Multiscale Dual-Channel Spatial Attention Network with Depthwise Separable Convolution for Hyperspectral Image Classification**  
 J. Liao, L. Wang · Canadian Journal of Remote Sensing, 2025  
-[Paper](https://doi.org/10.1080/07038992.2025.2551533) · [Model source](MSDANet.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/07038992.2025.2551533) · [Model source](MSDANet.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -26,9 +26,23 @@ MSDANet combines two ways of looking at a hyperspectral patch. One examines how 
 
 [![MSDANet: Parallel multiscale branches with channel and spatial attention](assets/architecture.png)](assets/architecture.png)
 
-[Figure 1 from the paper](https://doi.org/10.1080/07038992.2025.2551533) by Jianshang Liao and Liguo Wang. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+**Figure 1. Architecture of MSDANet.**
+
+[Source](https://doi.org/10.1080/07038992.2025.2551533) · J. Liao & L. Wang · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
 
 The diagram depicts multiscale spatial attention. The released spatial gate uses a single 7 × 7 convolution.
+
+## Published results
+
+The [paper](https://doi.org/10.1080/07038992.2025.2551533) reports the following results for MSDANet. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 10% | 96.07 | 95.58 | 95.52 | 1 |
+| Pavia University | 3% | 96.85 | 96.16 | 95.81 | 2 |
+| Kennedy Space Center | 8% | 94.20 | 90.01 | 93.55 | 3 |
+
+OA = overall accuracy; AA = average class accuracy.
 
 ## Linux installation
 

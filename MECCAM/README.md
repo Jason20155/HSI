@@ -8,7 +8,7 @@
 
 **MECCAM: Multi-Dimensional Enhancement Through Cascaded Collaborative Attention Mechanism for Hyperspectral Image Classification**  
 J. Liao, L. Wang · Measurement, 2026  
-[Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -21,6 +21,18 @@ MECCAM asks three related questions about a hyperspectral patch: which feature c
 - Learn how much of the original input to retain when conditioning the spectral gate.
 
 **Release scope.** Copy `MECCAM.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
+
+## Published results
+
+The [paper](https://doi.org/10.1016/j.measurement.2025.119777) reports the following results for MECCAM. These are not measurements from this repository. Training shares refer to labeled samples.
+
+| Dataset | Train | OA (%) | AA (%) | Kappa × 100 | Table |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Indian Pines | 8% | 96.11 | 93.72 | 95.57 | 2 |
+| Pavia University | 1% | 98.62 | 97.40 | 98.18 | 3 |
+| Salinas Valley | 3% | 95.62 | 97.81 | 95.12 | 4 |
+
+OA = overall accuracy; AA = average class accuracy. Training shares follow Table 1.
 
 ## Linux installation
 
