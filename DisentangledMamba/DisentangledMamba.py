@@ -45,8 +45,8 @@ class DisentangledMambaBlock(nn.Module):
         A_init = -torch.exp(torch.randn(self.d_half, d_state) * 0.01)
         self.register_buffer("A_spectral", A_init)
         self.register_buffer("A_spatial", A_init.clone())
-        self.D_spectral = nn.Parameter(torch.ones(self.d_half) * 0.1)
-        self.D_spatial = nn.Parameter(torch.ones(self.d_half) * 0.1)
+        self.D_spectral = nn.Parameter(torch.tensor(0.1))
+        self.D_spatial = nn.Parameter(torch.tensor(0.1))
         self.BC_proj_spectral = nn.Linear(self.d_half, d_state * 2, bias=False)
         self.BC_proj_spatial = nn.Linear(self.d_half, d_state * 2, bias=False)
         self.dt_proj_spectral = nn.Linear(self.d_half, self.d_half, bias=True)
@@ -93,7 +93,6 @@ class DisentangledMambaBlock(nn.Module):
             h = deltaA[:, i] * h + deltaB[:, i] * x_conv[:, i].unsqueeze(-1)
             h = torch.clamp(h, min=-5.0, max=5.0)
             y = torch.einsum("bdn,bn->bd", h, C[:, i])
-            y = torch.clamp(y, min=-5.0, max=5.0)
             ys.append(y)
         y = torch.stack(ys, dim=1)
         D_eff = torch.tanh(D_param) * 0.5
@@ -109,7 +108,6 @@ class DisentangledMambaBlock(nn.Module):
         w_spectral = adaptive_w[:, 0:1].unsqueeze(1)
         w_spatial = adaptive_w[:, 1:2].unsqueeze(1)
         x_proj = self.in_proj(x)
-        x_proj = torch.clamp(x_proj, min=-10.0, max=10.0)
         x_proj, gate = x_proj.chunk(2, dim=-1)
         x_spectral, x_spatial = x_proj.chunk(2, dim=-1)
         y_spectral = self.stable_ssm(
@@ -137,8 +135,6 @@ class DisentangledMambaBlock(nn.Module):
         y_spectral = y_spectral * w_spectral
         y_spatial = y_spatial * w_spatial
         y = torch.cat([y_spectral, y_spatial], dim=-1)
-        y = torch.clamp(y, min=-10.0, max=10.0)
-        gate = torch.clamp(gate, min=-10.0, max=10.0)
         y = y * torch.sigmoid(gate)
         out = self.out_proj(y)
         out = torch.clamp(out, min=-10.0, max=10.0)
@@ -206,6 +202,9 @@ class DisentangledMambaBackbone(nn.Module):
         self.layer_norms = nn.ModuleList([nn.LayerNorm(d_model) for _ in range(depth)])
         self.final_norm = nn.LayerNorm(d_model)
         self.apply(self._init_weights)
+        for block in self.mamba_layers:
+            nn.init.constant_(block.dt_proj_spectral.bias, -2.0)
+            nn.init.constant_(block.dt_proj_spatial.bias, -2.0)
 
     def _init_weights(self, m):
 
@@ -228,7 +227,6 @@ class DisentangledMambaBackbone(nn.Module):
         multi_scale_features = [proj(x) for proj in self.input_proj]
         x = torch.cat(multi_scale_features, dim=1)
         x = self.feature_fusion(x)
-        x = torch.clamp(x, min=-10.0, max=10.0)
         x = x.permute(0, 2, 3, 1).reshape(B, H * W, self.d_model)
         for mamba_layer, norm in zip(self.mamba_layers, self.layer_norms):
             x = mamba_layer(x)
@@ -238,59 +236,23 @@ class DisentangledMambaBackbone(nn.Module):
         return x.reshape(B, H, W, self.d_model).permute(0, 3, 1, 2)
 
 
-class BaseBackboneModel(nn.Module):
-    def __init__(self, in_channels: int, n_classes: int, dropout_rate: float = 0.5):
-        super(BaseBackboneModel, self).__init__()
-        self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+class DisentangledMamba(nn.Module):
+    """Return center logits by default, or the full map from Eq. 26."""
 
-    def _create_classifier(self, output_dim: int, n_classes: int, dropout_rate: float):
-
-        return nn.Sequential(
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(output_dim, 512),
-            nn.BatchNorm1d(512),
-            nn.ReLU(inplace=True),
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(512, 256),
-            nn.BatchNorm1d(256),
-            nn.ReLU(inplace=True),
-            nn.Linear(256, n_classes),
-        )
-
-    def _initialize_weights(self):
-
-        for m in self.modules():
-            if isinstance(m, nn.Conv2d):
-                nn.init.kaiming_normal_(m.weight, mode="fan_out", nonlinearity="relu")
-                if m.bias is not None:
-                    nn.init.constant_(m.bias, 0)
-            elif isinstance(m, nn.BatchNorm2d):
-                if m.weight is not None:
-                    nn.init.constant_(m.weight, 1)
-                if m.bias is not None:
-                    nn.init.constant_(m.bias, 0)
-            elif isinstance(m, nn.Linear):
-                nn.init.normal_(m.weight, 0, 0.01)
-                if m.bias is not None:
-                    nn.init.constant_(m.bias, 0)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        features = self.backbone(x)
-        features = self.avgpool(features)
-        features = features.view(features.size(0), -1)
-        return self.classifier(features)
-
-
-class DisentangledMamba(BaseBackboneModel):
-    """Map [batch, bands, height, width] patches to unnormalized class logits."""
-
-    def __init__(self, in_channels: int, num_classes: int, dropout: float = 0.5):
-        super().__init__(in_channels, num_classes, dropout)
+    def __init__(self, in_channels: int, num_classes: int, dropout: float = 0.1):
+        super().__init__()
         self.backbone = DisentangledMambaBackbone(
-            in_channels=in_channels, d_model=256, depth=6, d_state=32
+            in_channels=in_channels, d_model=256, depth=6, d_state=64
         )
-        self.classifier = self._create_classifier(256, num_classes, dropout)
-        self._initialize_weights()
+        for block in self.backbone.mamba_layers:
+            block.dropout = nn.Dropout(dropout)
+        self.classifier = nn.Conv2d(256, num_classes, 1, bias=False)
+
+    def forward(self, x, *, dense=False):
+        logits = self.classifier(self.backbone(x))
+        if dense:
+            return logits
+        return logits[:, :, logits.size(2) // 2, logits.size(3) // 2]
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python DisentangledMamba.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 3,383,243 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 3,263,944 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,11 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Four input projections feed six 256-channel blocks. Two channel groups use kernels of lengths 7 and 4 on flattened patch tokens, separate recurrent states of size 32, cross-branch projections and adaptive weighting. Neither branch scans the raw wavelength axis directly. The architecture check used the abstract and project source, not a full-text audit.
+Four parallel input projections feed six blocks with separate 64-dimensional states and kernel lengths 7 and 4. The step bias starts at −2 (Eq. 9). The block dropout defaults to 0.1 (Eq. 22). Use `model(x, dense=True)` for per-pixel logits of shape [batch, classes, height, width] (Eq. 26). The default returns the center pixel for patch classification.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+## Parameter counts
+
+For 144 bands and 15 classes, the backbone has 3,260,104 trainable parameters and the pixel classifier has 3,840. Table V reports 3,383,243 in total. A previous project configuration matches that figure using 32 states, channel-wise skip parameters and a pooled multilayer classifier. This release follows Eqs. 8, 13 and 26 instead. The two sets of weights are not interchangeable. The published accuracy has not been reproduced with this configuration.
 
 ## Citation
 

@@ -18,6 +18,7 @@ PyTorch models for hyperspectral image classification. Each model directory cont
 | HyperspectralMamba | Remote Sensing, 2025 | [DOI](https://doi.org/10.3390/rs17152577) | [Code and documentation](HyperspectralMamba/) |
 | SpecSpatMamba | The Egyptian Journal of Remote Sensing and Space Sciences, 2025 | [DOI](https://doi.org/10.1016/j.ejrs.2025.10.001) | [Code and documentation](SpecSpatMamba/) |
 | SSA-Mamba | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/JSTARS.2026.3654346) | [Code and documentation](SSA-Mamba/) |
+| ContrastiveMamba | Applied Soft Computing, 2027 | [DOI](https://doi.org/10.1016/j.asoc.2026.116983) | [Code and documentation](ContrastiveMamba/) |
 
 ## Quick start
 
