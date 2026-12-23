@@ -8,7 +8,7 @@
 
 **HDP-Net: a hyperspectral deterministic-probabilistic dual attention network for hyperspectral image classification**  
 J. Liao, L. Wang · Annals of GIS, 2026  
-[Paper](https://doi.org/10.1080/19475683.2026.2613159) · [Model source](HDPNet.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/19475683.2026.2613159) · [Model source](HDPNet.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -41,6 +41,14 @@ The [paper](https://doi.org/10.1080/19475683.2026.2613159) reports the following
 | Salinas Valley | 5% | 97.08 | 98.34 | 96.75 | 3 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+[![Local details, classification map and class legend for Indian Pines. HDP-Net.](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 2. Indian Pines — HDP-Net.**
+
+[Source](https://doi.org/10.1080/19475683.2026.2613159) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 

@@ -8,7 +8,7 @@
 
 **SSA-Mamba: Spatial-spectral attentive state space model for hyperspectral image classification**  
 J. Liao, L. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3654346) · [Model source](SSAMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3654346) · [Model source](SSAMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -41,6 +41,14 @@ The [paper](https://doi.org/10.1109/JSTARS.2026.3654346) reports the following r
 | XiongAn | 0.4% | 96.06 | 90.02 | 95.44 | III |
 
 OA = overall accuracy; AA = average class accuracy. The sampling protocol specifies at least 20 training samples per class.
+
+## Classification maps
+
+[![Classification maps for WHU-Hi-HongHu. SSA-Mamba is shown in panel (n).](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 3. WHU-Hi-HongHu — SSA-Mamba in panel (n).**
+
+[Source](https://doi.org/10.1109/JSTARS.2026.3654346) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 
