@@ -7,6 +7,8 @@ PyTorch models for hyperspectral image classification. Each model directory cont
 | Model | Publication | Paper | Implementation |
 | --- | --- | --- | --- |
 | HierarchicalMamba | IEEE Transactions on Geoscience and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/TGRS.2026.3658667) | [Code and documentation](HierarchicalMamba/) |
+| DepthwiseMamba | Measurement, 2026 | [DOI](https://doi.org/10.1016/j.measurement.2026.121238) | [Code and documentation](DepthwiseMamba/) |
+| DisentangledMamba | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/JSTARS.2026.3711103) | [Code and documentation](DisentangledMamba/) |
 
 ## Quick start
 
@@ -21,7 +23,7 @@ The example uses CUDA if available and otherwise runs on CPU. This is a model in
 
 ## Citation
 
-If you use a model in your research, please cite the corresponding paper. See the [HierarchicalMamba BibTeX entry](HierarchicalMamba/README.md#citation).
+If you use a model in your research, please cite the corresponding paper. Each model README includes a BibTeX entry.
 
 ## License
 
