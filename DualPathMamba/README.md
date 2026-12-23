@@ -8,7 +8,7 @@
 
 **DualPathmamba: a dual-path state space model for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · International Journal of Remote Sensing, 2025  
-[Paper](https://doi.org/10.1080/01431161.2025.2551289) · [Model source](DualPathMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/01431161.2025.2551289) · [Model source](DualPathMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -33,6 +33,14 @@ The [paper](https://doi.org/10.1080/01431161.2025.2551289) reports the following
 | Kennedy Space Center | 5% | 94.52 | 89.09 | 93.90 | 3 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+See the classification maps in the [published paper](https://doi.org/10.1080/01431161.2025.2551289):
+
+- Figure 2: Indian Pines
+- Figure 3: Pavia University
+- Figure 4: Kennedy Space Center
 
 ## Linux installation
 

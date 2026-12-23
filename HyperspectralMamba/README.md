@@ -8,7 +8,7 @@
 
 **HyperspectralMamba: A Novel State Space Model Architecture for Hyperspectral Image Classification**  
 J. S. Liao, L. G. Wang · Remote Sensing, 2025  
-[Paper](https://doi.org/10.3390/rs17152577) · [Model source](HyperspectralMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.3390/rs17152577) · [Model source](HyperspectralMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -45,6 +45,14 @@ The [paper](https://doi.org/10.3390/rs17152577) reports the following results fo
 | Salinas Valley | 5% | 96.40 | 98.44 | 95.99 | 3 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+[![Classification maps for Indian Pines. HyperspectralMamba is shown in panel (l).](assets/classification.png)](assets/classification.png)
+
+**Figure 2. Indian Pines — HyperspectralMamba in panel (l).**
+
+[Source](https://doi.org/10.3390/rs17152577) · J. Liao & L. Wang · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Cropped
 
 ## Linux installation
 

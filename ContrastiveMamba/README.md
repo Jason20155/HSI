@@ -8,7 +8,7 @@
 
 **ContrastiveMamba: A contrastive state space model for hyperspectral image classification**  
 J. Liao, G. Zhao · Applied Soft Computing, 2027  
-[Paper](https://doi.org/10.1016/j.asoc.2026.116983) · [Model source](ContrastiveMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.asoc.2026.116983) · [Model source](ContrastiveMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -33,6 +33,14 @@ The [paper](https://doi.org/10.1016/j.asoc.2026.116983) reports the following re
 | Chikusei | 0.48% | 98.73 | 92.81 | 98.54 | 3 |
 
 OA = overall accuracy; AA = average class accuracy. Training shares reflect the actual splits (895, 5,145 and 372 training samples, respectively). Chikusei used a nominal rate of 0.5% with at least ten training samples per class.
+
+## Classification maps
+
+See the classification maps in the [published paper](https://doi.org/10.1016/j.asoc.2026.116983):
+
+- Figure 2: Houston2013
+- Figure 3: WHU-Hi-HanChuan
+- Figure 4: Chikusei
 
 ## Linux installation
 

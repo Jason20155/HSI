@@ -8,7 +8,7 @@
 
 **DepthwiseMamba: a depthwise separable state space model for hyperspectral image classification**  
 J. Liao, L. Wang · Measurement, 2026  
-[Paper](https://doi.org/10.1016/j.measurement.2026.121238) · [Model source](DepthwiseMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.measurement.2026.121238) · [Model source](DepthwiseMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -34,6 +34,15 @@ The [paper](https://doi.org/10.1016/j.measurement.2026.121238) reports the follo
 | Indian Pines | 8% | 96.40 | 93.97 | 95.90 | 5 |
 
 OA = overall accuracy; AA = average class accuracy. The paper also specifies a minimum of 20 samples per class.
+
+## Classification maps
+
+See the classification maps in the [published paper](https://doi.org/10.1016/j.measurement.2026.121238):
+
+- Figure 2: Houston2013
+- Figure 3: WHU-Hi-HongHu
+- Figure 4: XiongAn
+- Figure 5: Indian Pines
 
 ## Linux installation
 

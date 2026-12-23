@@ -8,7 +8,7 @@
 
 **A Multiscale State Space Model With Dual Transitions for Hyperspectral Image Classification**  
 J. Liao and L. Wang · IEEE Transactions on Geoscience and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/TGRS.2026.3658667) · [Model source](HierarchicalMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/TGRS.2026.3658667) · [Model source](HierarchicalMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -35,6 +35,16 @@ The [paper](https://doi.org/10.1109/TGRS.2026.3658667) reports the following res
 | Houston2018 | 8% | 82.35 | 74.01 | 76.46 | VII |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+See the classification maps in the [published paper](https://doi.org/10.1109/TGRS.2026.3658667):
+
+- Figure 2: Indian Pines
+- Figure 3: Pavia University
+- Figure 4: Salinas Valley
+- Figure 5: Kennedy Space Center
+- Figure 6: Houston2018
 
 ## Linux installation
 

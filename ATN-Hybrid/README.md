@@ -8,7 +8,7 @@
 
 **ATN-Hybrid: a hybrid attention network with deterministic-probabilistic mechanism for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · Geo-Spatial Information Science, 2026  
-[Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -42,6 +42,14 @@ The [paper](https://doi.org/10.1080/10095020.2025.2541876) reports the following
 | Salinas Valley | 3% | 95.99 | 97.92 | 95.54 | 4 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+[![Classification map and class legend for Indian Pines. ATN-Hybrid.](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 2. Indian Pines — ATN-Hybrid.**
+
+[Source](https://doi.org/10.1080/10095020.2025.2541876) · J. Liao & L. Wang · © 2025 Wuhan University · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 

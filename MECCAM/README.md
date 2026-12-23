@@ -8,7 +8,7 @@
 
 **MECCAM: Multi-Dimensional Enhancement Through Cascaded Collaborative Attention Mechanism for Hyperspectral Image Classification**  
 J. Liao, L. Wang · Measurement, 2026  
-[Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -33,6 +33,14 @@ The [paper](https://doi.org/10.1016/j.measurement.2025.119777) reports the follo
 | Salinas Valley | 3% | 95.62 | 97.81 | 95.12 | 4 |
 
 OA = overall accuracy; AA = average class accuracy. Training shares follow Table 1.
+
+## Classification maps
+
+See the classification maps in the [published paper](https://doi.org/10.1016/j.measurement.2025.119777):
+
+- Figure 2: Indian Pines
+- Figure 3: Pavia University
+- Figure 4: Salinas Valley
 
 ## Linux installation
 

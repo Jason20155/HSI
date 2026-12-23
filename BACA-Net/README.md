@@ -8,7 +8,7 @@
 
 **BACA-Net: A Band-Adaptive Collaborative Attention Network for Hyperspectral Image Classification**  
 J. Liao, L. Wang, Y. Han · All Earth, 2025  
-[Paper](https://doi.org/10.1080/27669645.2025.2593196) · [Model source](BACANet.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/27669645.2025.2593196) · [Model source](BACANet.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -42,6 +42,14 @@ The [paper](https://doi.org/10.1080/27669645.2025.2593196) reports the following
 | Houston2013 | 5% | 93.13 | 93.46 | 92.58 | 4 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+[![False-color composite, predicted labels and class legend for Indian Pines. BACA-Net.](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 2. Indian Pines — BACA-Net.**
+
+[Source](https://doi.org/10.1080/27669645.2025.2593196) · J. Liao, L. Wang & Y. Han · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 
