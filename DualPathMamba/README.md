@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python DualPathMamba.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 1,999,119 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 1,734,671 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,9 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Four 256-channel blocks combine convolution and a state-space path with a learned gate. The state dimension is 16.
+Four 256-channel blocks process a row-major sequence of height × width tokens per patch. A gate combines depthwise convolution with the token-wise state projections in Eqs. 6–9. The state dimension is 16. The gate is applied before output projection (Eq. 13). Global average pooling and a single linear layer produce patch logits.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 

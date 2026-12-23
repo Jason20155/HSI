@@ -9,10 +9,10 @@ PyTorch models for hyperspectral image classification. Each model directory cont
 | HierarchicalMamba | IEEE Transactions on Geoscience and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/TGRS.2026.3658667) | [Code and documentation](HierarchicalMamba/) |
 | DepthwiseMamba | Measurement, 2026 | [DOI](https://doi.org/10.1016/j.measurement.2026.121238) | [Code and documentation](DepthwiseMamba/) |
 | DisentangledMamba | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/JSTARS.2026.3711103) | [Code and documentation](DisentangledMamba/) |
-| MECCAM | Measurement, 2025 | [DOI](https://doi.org/10.1016/j.measurement.2025.119777) | [Code and documentation](MECCAM/) |
+| MECCAM | Measurement, 2026 | [DOI](https://doi.org/10.1016/j.measurement.2025.119777) | [Code and documentation](MECCAM/) |
 | BACA-Net | All Earth, 2025 | [DOI](https://doi.org/10.1080/27669645.2025.2593196) | [Code and documentation](BACA-Net/) |
 | MSDANet | Canadian Journal of Remote Sensing, 2025 | [DOI](https://doi.org/10.1080/07038992.2025.2551533) | [Code and documentation](MSDANet/) |
-| ATN-Hybrid | Geo-Spatial Information Science, 2025 | [DOI](https://doi.org/10.1080/10095020.2025.2541876) | [Code and documentation](ATN-Hybrid/) |
+| ATN-Hybrid | Geo-Spatial Information Science, 2026 | [DOI](https://doi.org/10.1080/10095020.2025.2541876) | [Code and documentation](ATN-Hybrid/) |
 | HDP-Net | Annals of GIS, 2026 | [DOI](https://doi.org/10.1080/19475683.2026.2613159) | [Code and documentation](HDP-Net/) |
 | DualPathMamba | International Journal of Remote Sensing, 2025 | [DOI](https://doi.org/10.1080/01431161.2025.2551289) | [Code and documentation](DualPathMamba/) |
 | HyperspectralMamba | Remote Sensing, 2025 | [DOI](https://doi.org/10.3390/rs17152577) | [Code and documentation](HyperspectralMamba/) |

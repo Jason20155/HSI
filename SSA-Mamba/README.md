@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python SSAMamba.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 7,303,471 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 7,039,023 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,9 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Four blocks use asymmetric cross-attention with eight heads, width 256 and state dimension 16. Spatial features query the spectral branch.
+Four blocks use asymmetric cross-attention with eight heads, width 256 and state dimension 16. Spatial queries attend to spectral keys and values. Each block applies one normalized residual after channel attention. Global pooling and one linear layer produce logits.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 

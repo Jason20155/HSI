@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python MSDANet.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 4,172,852 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 788,660 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,9 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Multiscale convolutional branches, channel and spatial attention, and a non-local block feed a 512-channel classification head.
+A dilated convolution is followed by residual dual attention, depthwise separable convolution and five parallel branches. The channel branch includes frequency features, and the spatial gate uses a 7 × 7 convolution. A 1 × 1 convolution produces class maps; averaging spatial logits gives one prediction per patch.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 

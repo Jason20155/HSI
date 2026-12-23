@@ -23,8 +23,8 @@ class DualBranchAttention(nn.Module):
         self.fusion_mode = fusion_mode
         self.in_channels = in_channels
         reduced_channels = max(in_channels // reduction_ratio, 8)
-        self.W_d = nn.Linear(in_channels, in_channels)
-        self.W_p = nn.Linear(in_channels, in_channels)
+        self.W_d = nn.Conv2d(in_channels, in_channels, 1, bias=False)
+        self.W_p = nn.Conv2d(in_channels, in_channels, 1, bias=False)
         self.deterministic_att = nn.Sequential(
             nn.Conv2d(in_channels, in_channels, kernel_size=1),
             nn.BatchNorm2d(in_channels),
@@ -42,20 +42,20 @@ class DualBranchAttention(nn.Module):
             self.beta_p = nn.Parameter(torch.ones(1))
         self.adaptive_pool = nn.AdaptiveAvgPool2d(1)
         self.fc = nn.Sequential(
-            nn.Linear(in_channels, reduced_channels),
+            nn.Linear(2 * in_channels, reduced_channels),
             nn.ReLU(inplace=True),
-            nn.Linear(reduced_channels, 2),
-            nn.Softmax(dim=1),
+            nn.Linear(reduced_channels, 2 * in_channels),
+            nn.Sigmoid(),
         )
-        self.fusion = nn.Conv2d(in_channels, in_channels, kernel_size=1)
-        self.temperature = temperature
+        self.fusion = nn.Conv2d(2 * in_channels, in_channels, kernel_size=1)
+        self.log_temperature = nn.Parameter(torch.tensor(float(temperature)).log())
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, C, H, W = x.size()
         assert C == self.in_channels, (
             f"Expected {self.in_channels} bands, got {C}"
         )
-        det_att = self.deterministic_att(x)
+        det_att = self.deterministic_att(self.W_d(x))
         if self.spectral_enabled:
             det_spectral = x * (self.alpha_s * det_att)
         else:
@@ -65,8 +65,8 @@ class DualBranchAttention(nn.Module):
         else:
             det_spatial = x * det_att
         F_d = det_spectral + det_spatial
-        prob_logits = self.probabilistic_att(x)
-        prob_att = F.softmax(prob_logits / self.temperature, dim=1)
+        prob_logits = self.probabilistic_att(self.W_p(x))
+        prob_att = F.softmax(prob_logits / self.log_temperature.exp().clamp_min(1e-6), dim=1)
         if self.spectral_enabled:
             prob_spectral = x * (self.beta_s * prob_att)
         else:
@@ -76,14 +76,11 @@ class DualBranchAttention(nn.Module):
         else:
             prob_spatial = x * prob_att
         F_p = prob_spectral + prob_spatial
+        combined = torch.cat([F_d, F_p], dim=1)
         if self.fusion_mode == "adaptive":
-            pooled = self.adaptive_pool(F_d + F_p).view(B, -1)
-            weights = self.fc(pooled).view(B, 2, 1, 1)
-            F_weighted = F_d * weights[:, 0:1] + F_p * weights[:, 1:2]
-        else:
-            F_weighted = F_d + F_p
-        F_fused = self.fusion(F_weighted)
-        return F_fused
+            weights = self.fc(self.adaptive_pool(combined).flatten(1))
+            combined = combined * weights[:, :, None, None]
+        return self.fusion(combined)
 
 
 class BaseBackboneModel(nn.Module):

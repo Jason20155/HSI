@@ -97,7 +97,7 @@ class MambaSmall(nn.Module):
     def forward(self, x):
         x = self.input_proj(x)
         b, c, h, w = x.shape
-        x = x.permute(0, 2, 3, 1).reshape(b * h * w, 1, c)
+        x = x.permute(0, 2, 3, 1).reshape(b, h * w, c)
         for layer in self.layers:
             x = x + layer(x)
         x = self.norm(x)
@@ -109,20 +109,6 @@ class BaseBackboneModel(nn.Module):
     def __init__(self, in_channels: int, n_classes: int, dropout_rate: float = 0.5):
         super(BaseBackboneModel, self).__init__()
         self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
-
-    def _create_classifier(self, output_dim: int, n_classes: int, dropout_rate: float):
-
-        return nn.Sequential(
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(output_dim, 512),
-            nn.BatchNorm1d(512),
-            nn.ReLU(inplace=True),
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(512, 256),
-            nn.BatchNorm1d(256),
-            nn.ReLU(inplace=True),
-            nn.Linear(256, n_classes),
-        )
 
     def _initialize_weights(self):
 
@@ -156,7 +142,7 @@ class DualPathMamba(BaseBackboneModel):
         self.backbone = MambaSmall(
             in_channels=in_channels, d_model=256, depth=4, d_state=16
         )
-        self.classifier = self._create_classifier(256, num_classes, dropout)
+        self.classifier = nn.Linear(256, num_classes)
         self._initialize_weights()
 
 

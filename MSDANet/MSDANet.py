@@ -38,9 +38,8 @@ class SEModule(nn.Module):
     def __init__(self, channels, reduction=16):
         super(SEModule, self).__init__()
         self.avg_pool = nn.AdaptiveAvgPool2d(1)
-        self.max_pool = nn.AdaptiveMaxPool2d(1)
         self.fc = nn.Sequential(
-            nn.Linear(channels * 2, channels // reduction),
+            nn.Linear(channels, channels // reduction),
             nn.BatchNorm1d(channels // reduction),
             nn.ReLU(inplace=True),
             nn.Dropout(0.2),
@@ -58,9 +57,7 @@ class SEModule(nn.Module):
     def forward(self, x):
         b, c, _, _ = x.size()
         avg_out = self.avg_pool(x).view(b, c)
-        max_out = self.max_pool(x).view(b, c)
-        spatial_out = torch.cat([avg_out, max_out], dim=1)
-        spatial_attention = self.fc(spatial_out).view(b, c, 1, 1)
+        spatial_attention = self.fc(avg_out).view(b, c, 1, 1)
         x_freq = torch.fft.fft2(x, norm="ortho")
         freq_features = torch.mean(torch.abs(x_freq), dim=(2, 3))
         freq_attention = self.freq_attention(freq_features).view(b, c, 1, 1)
@@ -71,27 +68,11 @@ class SEModule(nn.Module):
 class SpatialAttention(nn.Module):
     def __init__(self, kernel_size=7):
         super(SpatialAttention, self).__init__()
-        self.conv_3 = nn.Conv2d(2, 1, kernel_size=3, padding=1)
-        self.conv_5 = nn.Conv2d(2, 1, kernel_size=5, padding=2)
-        self.conv_7 = nn.Conv2d(2, 1, kernel_size=7, padding=3)
-        self.bn = nn.BatchNorm2d(3)
-        self.act = nn.ReLU(inplace=True)
-        self.fusion = nn.Sequential(
-            nn.Conv2d(3, 1, kernel_size=1), nn.BatchNorm2d(1), nn.Sigmoid()
-        )
+        self.conv_7 = nn.Conv2d(2, 1, kernel_size, padding=kernel_size // 2)
 
     def forward(self, x):
-        avg_out = torch.mean(x, dim=1, keepdim=True)
-        max_out, _ = torch.max(x, dim=1, keepdim=True)
-        x_cat = torch.cat([avg_out, max_out], dim=1)
-        attn_3 = self.conv_3(x_cat)
-        attn_5 = self.conv_5(x_cat)
-        attn_7 = self.conv_7(x_cat)
-        attn = torch.cat([attn_3, attn_5, attn_7], dim=1)
-        attn = self.bn(attn)
-        attn = self.act(attn)
-        attn = self.fusion(attn)
-        return x * attn
+        stats = torch.cat([x.mean(1, keepdim=True), x.amax(1, keepdim=True)], 1)
+        return x * self.conv_7(stats).sigmoid()
 
 
 class DualAttentionBlock(nn.Module):
@@ -100,19 +81,12 @@ class DualAttentionBlock(nn.Module):
         self.channel_attention = SEModule(channels)
         self.spatial_attention = SpatialAttention()
         self.fusion_weights = nn.Parameter(torch.ones(2))
-        self.softmax = nn.Softmax(dim=0)
-        self.enhance = nn.Sequential(
-            nn.Conv2d(channels, channels, kernel_size=1),
-            nn.BatchNorm2d(channels),
-            nn.ReLU(inplace=True),
-        )
 
     def forward(self, x):
         ca_out = self.channel_attention(x)
         sa_out = self.spatial_attention(x)
-        weights = self.softmax(self.fusion_weights)
+        weights = self.fusion_weights
         out = weights[0] * ca_out + weights[1] * sa_out
-        out = self.enhance(out)
         return out
 
 
@@ -201,8 +175,6 @@ class MSDANetBackbone(nn.Module):
             nn.ReLU(inplace=True),
             nn.Dropout(0.1),
         )
-        self.channel_adjust1 = nn.Conv2d(64, 128, kernel_size=1)
-        self.channel_adjust2 = nn.Conv2d(128, 256, kernel_size=1)
         self.stage1 = nn.Sequential(
             nn.Conv2d(64, 128, kernel_size=3, padding=2, dilation=2),
             nn.BatchNorm2d(128),
@@ -219,20 +191,7 @@ class MSDANetBackbone(nn.Module):
             nn.ReLU(inplace=True),
             nn.Dropout(0.1),
         )
-        self.attention2 = DualAttentionBlock(256)
         self.multiscale = MultiscaleBlock(256, 256)
-        self.fusion = nn.Sequential(
-            nn.Conv2d(256, 512, kernel_size=1),
-            nn.BatchNorm2d(512),
-            nn.ReLU(inplace=True),
-        )
-        self.attention3 = DualAttentionBlock(512)
-        self.final = nn.Sequential(
-            nn.Conv2d(512, 512, kernel_size=3, padding=1),
-            nn.BatchNorm2d(512),
-            nn.ReLU(inplace=True),
-            nn.Dropout(0.1),
-        )
         self._initialize_weights()
 
     def _initialize_weights(self):
@@ -247,39 +206,15 @@ class MSDANetBackbone(nn.Module):
 
     def forward(self, x):
         x = self.init_conv(x)
-        identity1 = self.channel_adjust1(x)
         x = self.stage1(x)
-        x = self.attention1(x)
-        x = x + identity1
-        identity2 = self.channel_adjust2(x)
-        x = self.stage2(x)
-        x = self.attention2(x)
-        x = x + identity2
-        x = self.multiscale(x)
-        x = self.fusion(x)
-        x = self.attention3(x)
-        x = self.final(x)
-        return x
+        x = x + self.attention1(x)
+        return self.multiscale(self.stage2(x))
 
 
 class BaseBackboneModel(nn.Module):
     def __init__(self, in_channels: int, n_classes: int, dropout_rate: float = 0.5):
         super(BaseBackboneModel, self).__init__()
         self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
-
-    def _create_classifier(self, output_dim: int, n_classes: int, dropout_rate: float):
-
-        return nn.Sequential(
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(output_dim, 512),
-            nn.BatchNorm1d(512),
-            nn.ReLU(inplace=True),
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(512, 256),
-            nn.BatchNorm1d(256),
-            nn.ReLU(inplace=True),
-            nn.Linear(256, n_classes),
-        )
 
     def _initialize_weights(self):
 
@@ -300,9 +235,8 @@ class BaseBackboneModel(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         features = self.backbone(x)
-        features = self.avgpool(features)
-        features = features.view(features.size(0), -1)
-        return self.classifier(features)
+        # Reduce the dense class scores to one prediction per patch.
+        return self.avgpool(self.classifier(features)).flatten(1)
 
 
 class MSDANet(BaseBackboneModel):
@@ -311,7 +245,7 @@ class MSDANet(BaseBackboneModel):
     def __init__(self, in_channels: int, num_classes: int, dropout: float = 0.5):
         super().__init__(in_channels, num_classes, dropout)
         self.backbone = CNNBackbone(in_channels=in_channels, architecture="cnn_msdanet")
-        self.classifier = self._create_classifier(512, num_classes, dropout)
+        self.classifier = nn.Conv2d(256, num_classes, 1)
         self._initialize_weights()
 
 

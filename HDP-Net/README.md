@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python HDPNet.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 317,264 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 341,869 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,9 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-The dual attention branches are combined with channel recalibration (reduction ratio 16) before global pooling.
+Independent band projections precede the two attention convolutions. Deterministic and probabilistic features are concatenated before global pooling. A bottleneck with reduction ratio 16 predicts channel weights for the concatenation, followed by a 1 × 1 projection. The positive softmax temperature is learned from an initial value of 1.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 

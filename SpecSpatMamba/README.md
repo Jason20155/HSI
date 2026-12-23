@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python SpecSpatMamba.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 156,907,535 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 156,882,960 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,9 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Spectral and spatial paths are fused before 24 blocks of width 512 with state dimension 64. This is a large model: allow additional memory for gradients and optimizer state.
+Spectral and spatial paths are fused before 24 blocks of width 512 with state dimension 64. Each block adds the convolution and token-wise state projections before a residual update with a learned scale initialized to 0.8. Allow additional memory for gradients and optimizer state.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 

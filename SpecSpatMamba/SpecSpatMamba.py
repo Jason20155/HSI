@@ -47,7 +47,7 @@ class SpecSpatMambaBackbone(nn.Module):
             ]
         )
         self.norm = nn.LayerNorm(d_model)
-        self.residual_scale = 0.8
+        self.residual_scale = nn.Parameter(torch.tensor(0.8))
 
     def forward(self, x):
 
@@ -56,7 +56,6 @@ class SpecSpatMambaBackbone(nn.Module):
         spatial_feat = self.spatial_path(x)
         x = torch.cat([spectral_feat, spatial_feat], dim=1)
         x = self.fusion(x)
-        identity = x
         x = x.permute(0, 2, 3, 1)
         x = x.reshape(b, h * w, self.d_model)
         for layer in self.layers:
@@ -67,7 +66,6 @@ class SpecSpatMambaBackbone(nn.Module):
         x = self.norm(x)
         x = x.reshape(b, h, w, self.d_model)
         x = x.permute(0, 3, 1, 2)
-        x = x + identity * 0.2
         return x
 
     def get_feature_maps(self):
@@ -86,7 +84,6 @@ class SpecSpatMambaBlock(nn.Module):
         self.A = nn.Parameter(torch.randn(self.d_inner, d_state))
         self.B = nn.Parameter(torch.randn(self.d_inner, d_state))
         self.C = nn.Parameter(torch.randn(self.d_inner, d_state))
-        self.D = nn.Parameter(torch.randn(self.d_inner))
         self.dt = nn.Parameter(torch.randn(self.d_inner))
         self.conv = nn.Sequential(
             nn.Conv1d(
@@ -109,7 +106,6 @@ class SpecSpatMambaBlock(nn.Module):
             nn.init.normal_(self.A, 0, 0.1)
             nn.init.normal_(self.B, 0, 0.1)
             nn.init.normal_(self.C, 0, 0.1)
-            nn.init.constant_(self.D, 1.0)
             nn.init.constant_(self.dt, 0.0)
         if hasattr(self.in_proj, "weight"):
             nn.init.xavier_uniform_(self.in_proj.weight)
@@ -127,7 +123,6 @@ class SpecSpatMambaBlock(nn.Module):
         h_ssm = torch.einsum("bld,de->ble", h_ssm, self.A)
         h_ssm = torch.einsum("ble,de->bld", h_ssm, self.B)
         h_ssm = torch.einsum("bld,de->bld", h_ssm, self.C)
-        h_ssm = h_ssm + h * self.D[None, None, :]
         h_conv = h.transpose(1, 2)
         h_conv = self.conv(h_conv)
         h_conv = h_conv.transpose(1, 2)

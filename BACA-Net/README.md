@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python BACANet.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 337,112 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 317,113 trainable parameters.
 
 ## Quick start
 
@@ -36,9 +36,9 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Three attention modules process band features. A fusion layer combines their outputs before global pooling and classification.
+Global spatial, local spatial and channel attention operate in parallel. This implementation uses a 3 × 3 neighborhood, a sigmoid gate on band mean, RMS and maximum, and a per-position interaction matrix with temperature 1. The three receiving branches are averaged before residual feedback. Original and gated features are concatenated for fusion.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 

@@ -155,7 +155,7 @@ class CrossModalMambaBlock(nn.Module):
         channel_weights = self.channel_attention(fused_t)
         fused_t = fused_t * channel_weights
         fused = fused_t.transpose(-1, -2)
-        return fused + x
+        return fused
 
     def get_attention_weights(self):
 
@@ -226,7 +226,7 @@ class CrossModalMamba(nn.Module):
         identity = x
         x = x.permute(0, 2, 3, 1).reshape(b, h * w, c)
         for block, norm in zip(self.blocks, self.layer_norms):
-            x = norm(x + block(x))
+            x = norm(x + block(x))  # Single residual, Eq. 27.
         x = x.reshape(b, h, w, c).permute(0, 3, 1, 2)
         x = self.feature_integration(x)
         context = self.global_context(x)
@@ -248,20 +248,6 @@ class BaseBackboneModel(nn.Module):
     def __init__(self, in_channels: int, n_classes: int, dropout_rate: float = 0.5):
         super(BaseBackboneModel, self).__init__()
         self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
-
-    def _create_classifier(self, output_dim: int, n_classes: int, dropout_rate: float):
-
-        return nn.Sequential(
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(output_dim, 512),
-            nn.BatchNorm1d(512),
-            nn.ReLU(inplace=True),
-            nn.Dropout(p=dropout_rate),
-            nn.Linear(512, 256),
-            nn.BatchNorm1d(256),
-            nn.ReLU(inplace=True),
-            nn.Linear(256, n_classes),
-        )
 
     def _initialize_weights(self):
 
@@ -295,7 +281,7 @@ class SSAMamba(BaseBackboneModel):
         self.backbone = CrossModalMamba(
             in_channels=in_channels, d_model=256, depth=4, d_state=16, num_heads=8
         )
-        self.classifier = self._create_classifier(256, num_classes, dropout)
+        self.classifier = nn.Linear(256, num_classes)
         self._initialize_weights()
 
 

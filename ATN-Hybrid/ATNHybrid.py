@@ -29,14 +29,18 @@ class HybridAttention(AttentionBase):
             nn.BatchNorm2d(in_channels),
         )
         self.temperature = temperature
-        self.fusion = nn.Conv2d(in_channels * 2, in_channels, kernel_size=1)
+        self.alpha_logit = nn.Parameter(torch.zeros(()))
+        self.fusion = nn.Sequential(
+            nn.Conv2d(in_channels * 2, in_channels, 1), nn.BatchNorm2d(in_channels), nn.ReLU()
+        )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         det_att = self.deterministic_att(x)
         prob_logits = self.probabilistic_att(x)
         prob_att = torch.softmax(prob_logits / self.temperature, dim=1)
         self.attention_weights = {"deterministic": det_att, "probabilistic": prob_att}
-        combined = torch.cat([x * det_att, x * prob_att], dim=1)
+        weights = torch.lerp(prob_att, det_att, self.alpha_logit.sigmoid())
+        combined = torch.cat([x, x * weights], dim=1)
         out = self.fusion(combined)
         return out
 

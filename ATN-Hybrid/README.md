@@ -1,7 +1,7 @@
 # ATN-Hybrid
 
 **ATN-Hybrid: a hybrid attention network with deterministic-probabilistic mechanism for hyperspectral image classification**  
-J. S. Liao, L. G. Wang · Geo-Spatial Information Science, 2025  
+J. S. Liao, L. G. Wang · Geo-Spatial Information Science, 2026  
 [Paper](https://doi.org/10.1080/10095020.2025.2541876) · [Model source](ATNHybrid.py)
 
 Copy `ATNHybrid.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python ATNHybrid.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 294,911 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 295,200 trainable parameters.
 
 ## Quick start
 
@@ -36,18 +36,18 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-Deterministic and probabilistic attention branches share the patch input. The temperature is 1.0. Global pooling precedes classification.
+The deterministic and probabilistic maps are mixed using a learned scalar constrained to [0, 1]. The model concatenates the input with its attention-weighted features before a 1 × 1 convolution, batch normalization and ReLU.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 
 ```bibtex
-@article{Liao2025ATNHybrid,
+@article{Liao2026ATNHybrid,
   author = {Liao, J. S. and Wang, L. G.},
   title = {{ATN-Hybrid: a hybrid attention network with deterministic-probabilistic mechanism for hyperspectral image classification}},
   journal = {Geo-Spatial Information Science},
-  year = {2025},
+  year = {2026},
   doi = {10.1080/10095020.2025.2541876}
 }
 ```

@@ -36,7 +36,7 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-The convolutional stem maps bands to 256 channels. Each of four blocks splits channels into eight groups. Each group combines depthwise 1D kernels of lengths 3 and 5 with a 20-dimensional state projection. The state operation is token-local; the convolutions mix neighboring tokens. The example uses a small patch for testing; the reported training setup uses 11 × 11 patches.
+The convolutional stem maps bands to 256 channels. Each of four blocks splits channels into eight groups. Each group combines depthwise 1D kernels of lengths 3 and 5 with a 20-dimensional state projection. The state operation is token-local; the convolutions mix neighboring tokens. This release uses global average pooling (Eq. 27) for patch classification, not dense per-pixel logits. The example uses a small patch for testing; the reported training setup uses 11 × 11 patches.
 
 This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
 

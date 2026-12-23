@@ -1,7 +1,7 @@
 # MECCAM
 
 **MECCAM: Multi-Dimensional Enhancement Through Cascaded Collaborative Attention Mechanism for Hyperspectral Image Classification**  
-J. Liao, L. Wang · Measurement, 2025  
+J. Liao, L. Wang · Measurement, 2026  
 [Paper](https://doi.org/10.1016/j.measurement.2025.119777) · [Model source](MECCAM.py)
 
 Copy `MECCAM.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
@@ -17,7 +17,7 @@ python -m pip install --index-url https://download.pytorch.org/whl/cu118 -r requ
 python MECCAM.py
 ```
 
-Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 554,237 trainable parameters.
+Only PyTorch is required. The self-test uses CUDA if available and otherwise runs on CPU. It checks for finite logits of shape `[2, 15]` with 93,301 trainable parameters.
 
 ## Quick start
 
@@ -36,18 +36,18 @@ Inputs are float32 tensors in batch × bands × height × width order. For train
 
 ## Architecture
 
-The backbone combines channel gating, a channel transform and feature fusion. The classifier operates on globally pooled band features.
+Channel attention feeds spatial attention, followed by spectral weighting. A learned convex combination of the spatial features and the input conditions the spectral gate. Only the final spectral output enters the fusion convolution.
 
-This standalone implementation was checked against the project model using identical weights and synthetic inputs. This checks the interface and forward computation, not the published accuracy or original training split.
+The synthetic example checks the interface, not classification accuracy. Use weights trained with this architecture.
 
 ## Citation
 
 ```bibtex
-@article{Liao2025MECCAM,
+@article{Liao2026MECCAM,
   author = {Liao, J. and Wang, L.},
   title = {{MECCAM: Multi-Dimensional Enhancement Through Cascaded Collaborative Attention Mechanism for Hyperspectral Image Classification}},
   journal = {Measurement},
-  year = {2025},
+  year = {2026},
   doi = {10.1016/j.measurement.2025.119777}
 }
 ```
