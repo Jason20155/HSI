@@ -7,6 +7,7 @@ PyTorch models for hyperspectral image classification. Each model directory cont
 | Model | Publication | Paper | Implementation |
 | --- | --- | --- | --- |
 | HierarchicalMamba | IEEE Transactions on Geoscience and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/TGRS.2026.3658667) | [Code and documentation](HierarchicalMamba/) |
+| HiMamba2 | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/JSTARS.2026.3677226) | [Code and documentation](HiMamba2/) |
 | DepthwiseMamba | Measurement, 2026 | [DOI](https://doi.org/10.1016/j.measurement.2026.121238) | [Code and documentation](DepthwiseMamba/) |
 | DisentangledMamba | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026 | [DOI](https://doi.org/10.1109/JSTARS.2026.3711103) | [Code and documentation](DisentangledMamba/) |
 | MECCAM | Measurement, 2026 | [DOI](https://doi.org/10.1016/j.measurement.2025.119777) | [Code and documentation](MECCAM/) |
@@ -29,7 +30,7 @@ cd HierarchicalMamba
 python HierarchicalMamba.py
 ```
 
-The example uses CUDA if available and otherwise runs on CPU. This is a model interface check, not a paper accuracy benchmark. No datasets or trained weights are distributed.
+The HierarchicalMamba example uses CUDA if available and otherwise runs on CPU. [HiMamba2](HiMamba2/README.md#linux-installation) requires Linux, CUDA and the official Mamba2 implementation. These examples check model interfaces, not paper accuracy. No datasets or trained weights are distributed.
 
 ## Citation
 
