@@ -6,6 +6,12 @@ J. S. Liao, L. G. Wang · IEEE Journal of Selected Topics in Applied Earth Obser
 
 Copy `DisentangledMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
+## Network Architecture
+
+[![DisentangledMamba: Multiscale inputs, disentangled block and recurrent state-space core](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.1109/JSTARS.2026.3711103) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
 ## Linux installation
 
 For an NVIDIA GPU with a CUDA 11.8-compatible driver, run from this directory:
@@ -34,7 +40,7 @@ print(logits.shape)  # torch.Size([2, 15])
 
 Inputs are float32 tensors in batch × bands × height × width order. For training, use `model.train()`, at least two samples per batch for BatchNorm, and cross-entropy with zero-based class IDs.
 
-## Architecture
+## Implementation details
 
 Four parallel input projections feed six blocks with separate 64-dimensional states and kernel lengths 7 and 4. The step bias starts at −2 (Eq. 9). The block dropout defaults to 0.1 (Eq. 22). Use `model(x, dense=True)` for per-pixel logits of shape [batch, classes, height, width] (Eq. 26). The default returns the center pixel for patch classification.
 
@@ -56,4 +62,4 @@ For 144 bands and 15 classes, the backbone has 3,260,104 trainable parameters an
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).

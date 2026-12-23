@@ -6,6 +6,14 @@ J. Liao, L. Wang · The Egyptian Journal of Remote Sensing and Space Sciences, 2
 
 Copy `SpecSpatMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
+## Network Architecture
+
+[![SpecSpatMamba: Spectral and spatial inputs, stacked blocks and the internal dual-path block](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.1016/j.ejrs.2025.10.001) by Jianshang Liao and Liguo Wang. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
+The figure labels the stack depth as 6. The released classifier uses 24 blocks.
+
 ## Linux installation
 
 For an NVIDIA GPU with a CUDA 11.8-compatible driver, run from this directory:
@@ -34,7 +42,7 @@ print(logits.shape)  # torch.Size([2, 15])
 
 Inputs are float32 tensors in batch × bands × height × width order. For training, use `model.train()`, at least two samples per batch for BatchNorm, and cross-entropy with zero-based class IDs.
 
-## Architecture
+## Implementation details
 
 Spectral and spatial paths are fused before 24 blocks of width 512 with state dimension 64. Each block adds the convolution and token-wise state projections before a residual update with a learned scale initialized to 0.8. Allow additional memory for gradients and optimizer state.
 
@@ -54,4 +62,4 @@ The synthetic example checks the interface, not classification accuracy. Use wei
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).

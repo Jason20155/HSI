@@ -6,6 +6,12 @@ J. Liao and L. Wang · IEEE Journal of Selected Topics in Applied Earth Observat
 
 Standalone PyTorch classifier for hyperspectral patches. No datasets, training pipeline or pretrained weights are included.
 
+## Network Architecture
+
+[![HiMamba2: Two Mamba2 stages with downsampling, upsampling and cross-layer fusion](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.1109/JSTARS.2026.3677226) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
 ## Linux installation
 
 Use Linux x86-64 with an NVIDIA GPU. The commands below target Python 3.10 and PyTorch 2.7.1 with CUDA 11.8, not the historical training environment. For source builds, provide a matching CUDA toolkit with nvcc, a compatible C++ compiler and Python development headers. Run from the directory containing HiMamba2.py.
@@ -42,7 +48,7 @@ with torch.no_grad():
 
 Input order is batch × bands × height × width. Both spatial dimensions must be at least 2. The default returns raw logits at (height // 2, width // 2). For training use at least two samples per batch, model.train() and cross-entropy with zero-based labels.
 
-## Architecture
+## Implementation details
 
 Three parallel convolution branches (1, 3 and 5 pixels) contribute 64 channels each. Each stage processes a row-major sequence, then applies LayerNorm and channel followed by spatial attention (reduction 4, kernel 7).
 
@@ -69,4 +75,4 @@ Both stages use convolution width 4 and expansion 2. Following Eq. 13, DropPath 
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).

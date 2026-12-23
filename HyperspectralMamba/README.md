@@ -6,6 +6,14 @@ J. S. Liao, L. G. Wang · Remote Sensing, 2025
 
 Copy `HyperspectralMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
+## Network Architecture
+
+[![HyperspectralMamba: Dual-stream state-space and convolution paths with band-adaptive recalibration](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.3390/rs17152577) by Jianshang Liao and Liguo Wang. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
+The published figure shows recalibration after fusion. The code applies it to the state branch before addition.
+
 ## Linux installation
 
 For an NVIDIA GPU with a CUDA 11.8-compatible driver, run from this directory:
@@ -34,7 +42,7 @@ print(logits.shape)  # torch.Size([2, 15])
 
 Inputs are float32 tensors in batch × bands × height × width order. For training, use `model.train()`, at least two samples per batch for BatchNorm, and cross-entropy with zero-based class IDs.
 
-## Architecture
+## Implementation details
 
 Eight 512-channel blocks use state dimension 32, convolution width 4 and expansion factor 2. The blocks include spectral attention.
 
@@ -54,4 +62,4 @@ This standalone implementation was checked against the project model using ident
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).

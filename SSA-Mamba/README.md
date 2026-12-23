@@ -6,6 +6,12 @@ J. Liao, L. Wang · IEEE Journal of Selected Topics in Applied Earth Observation
 
 Copy `SSAMamba.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
+## Network Architecture
+
+[![SSA-Mamba: Spatial queries and spectral keys and values in asymmetric cross-attention](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.1109/JSTARS.2026.3654346) by Jianshang Liao and Liguo Wang. © 2026 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
 ## Linux installation
 
 For an NVIDIA GPU with a CUDA 11.8-compatible driver, run from this directory:
@@ -34,7 +40,7 @@ print(logits.shape)  # torch.Size([2, 15])
 
 Inputs are float32 tensors in batch × bands × height × width order. For training, use `model.train()`, at least two samples per batch for BatchNorm, and cross-entropy with zero-based class IDs.
 
-## Architecture
+## Implementation details
 
 Four blocks use asymmetric cross-attention with eight heads, width 256 and state dimension 16. Spatial queries attend to spectral keys and values. Each block applies one normalized residual after channel attention. Global pooling and one linear layer produce logits.
 
@@ -54,4 +60,4 @@ The synthetic example checks the interface, not classification accuracy. Use wei
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).

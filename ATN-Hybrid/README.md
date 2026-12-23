@@ -6,6 +6,12 @@ J. S. Liao, L. G. Wang · Geo-Spatial Information Science, 2026
 
 Copy `ATNHybrid.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
+## Network Architecture
+
+[![ATN-Hybrid: Deterministic and probabilistic attention branches followed by feature fusion](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.1080/10095020.2025.2541876) by Jianshang Liao and Liguo Wang. © 2025 Wuhan University. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
 ## Linux installation
 
 For an NVIDIA GPU with a CUDA 11.8-compatible driver, run from this directory:
@@ -34,7 +40,7 @@ print(logits.shape)  # torch.Size([2, 15])
 
 Inputs are float32 tensors in batch × bands × height × width order. For training, use `model.train()`, at least two samples per batch for BatchNorm, and cross-entropy with zero-based class IDs.
 
-## Architecture
+## Implementation details
 
 The deterministic and probabilistic maps are mixed using a learned scalar constrained to [0, 1]. The model concatenates the input with its attention-weighted features before a 1 × 1 convolution, batch normalization and ReLU.
 
@@ -54,4 +60,4 @@ The synthetic example checks the interface, not classification accuracy. Use wei
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).

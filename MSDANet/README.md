@@ -6,6 +6,14 @@ J. Liao, L. Wang · Canadian Journal of Remote Sensing, 2025
 
 Copy `MSDANet.py` into your project to use the backbone and classifier. This release does not include datasets, pretrained weights or a training pipeline.
 
+## Network Architecture
+
+[![MSDANet: Parallel multiscale branches with channel and spatial attention](assets/architecture.png)](assets/architecture.png)
+
+[Figure 1 from the paper](https://doi.org/10.1080/07038992.2025.2551533) by Jianshang Liao and Liguo Wang. © 2025 The Authors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped from the published PDF; diagram unchanged.
+
+The diagram depicts multiscale spatial attention. The released spatial gate uses a single 7 × 7 convolution.
+
 ## Linux installation
 
 For an NVIDIA GPU with a CUDA 11.8-compatible driver, run from this directory:
@@ -34,7 +42,7 @@ print(logits.shape)  # torch.Size([2, 15])
 
 Inputs are float32 tensors in batch × bands × height × width order. For training, use `model.train()`, at least two samples per batch for BatchNorm, and cross-entropy with zero-based class IDs.
 
-## Architecture
+## Implementation details
 
 A dilated convolution is followed by residual dual attention, depthwise separable convolution and five parallel branches. The channel branch includes frequency features, and the spatial gate uses a 7 × 7 convolution. A 1 × 1 convolution produces class maps; averaging spatial logits gives one prediction per patch.
 
@@ -54,4 +62,4 @@ The synthetic example checks the interface, not classification accuracy. Use wei
 
 ## License
 
-Copyright (c) 2026 Jason20155. This implementation is distributed under the [MIT License](../LICENSE).
+Copyright (c) 2026 Jason20155. The source code is distributed under the [MIT License](../LICENSE).
