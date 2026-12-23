@@ -8,7 +8,7 @@
 
 **SpecSpatMamba: An efficient hyperspectral image classification method integrating spectral-spatial dual-path and state space model**  
 J. Liao, L. Wang · The Egyptian Journal of Remote Sensing and Space Sciences, 2025  
-[Paper](https://doi.org/10.1016/j.ejrs.2025.10.001) · [Model source](SpecSpatMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1016/j.ejrs.2025.10.001) · [Model source](SpecSpatMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -44,6 +44,14 @@ The [paper](https://doi.org/10.1016/j.ejrs.2025.10.001) reports the following re
 | Houston2013 | 5% | 91.48 | 91.80 | 90.78 | 4 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+[![Classification map and class legend for Indian Pines. SpecSpatMamba.](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 2. Indian Pines — SpecSpatMamba.**
+
+[Source](https://doi.org/10.1016/j.ejrs.2025.10.001) · J. Liao & L. Wang · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 

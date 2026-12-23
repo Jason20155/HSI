@@ -8,7 +8,7 @@
 
 **MSDANet: A Multiscale Dual-Channel Spatial Attention Network with Depthwise Separable Convolution for Hyperspectral Image Classification**  
 J. Liao, L. Wang · Canadian Journal of Remote Sensing, 2025  
-[Paper](https://doi.org/10.1080/07038992.2025.2551533) · [Model source](MSDANet.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1080/07038992.2025.2551533) · [Model source](MSDANet.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -43,6 +43,14 @@ The [paper](https://doi.org/10.1080/07038992.2025.2551533) reports the following
 | Kennedy Space Center | 8% | 94.20 | 90.01 | 93.55 | 3 |
 
 OA = overall accuracy; AA = average class accuracy.
+
+## Classification maps
+
+[![RGB composite, predicted labels and class legend for Indian Pines. MSDANet.](assets/classification.png)](assets/classification.png)
+
+**Figure 2. Indian Pines — MSDANet.**
+
+[Source](https://doi.org/10.1080/07038992.2025.2551533) · J. Liao & L. Wang · © 2025 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 
