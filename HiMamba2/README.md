@@ -8,7 +8,7 @@
 
 **HiMamba2: Hierarchical State Space Modeling With Linear Complexity for Hyperspectral Image Classification**  
 J. Liao and L. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3677226) · [Model source](HiMamba2.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3677226) · [Model source](HiMamba2.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -41,6 +41,14 @@ The [paper](https://doi.org/10.1109/JSTARS.2026.3677226) reports the following r
 | Pavia University | 6% | 97.52 | 95.98 | 96.71 | III |
 
 OA = overall accuracy; AA = average class accuracy. Tables I–III report the main comparison. Table V separately summarizes ten runs.
+
+## Classification maps
+
+[![Classification maps for Houston2013. HiMamba2 is shown in panel (n).](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 2. Houston2013 — HiMamba2 in panel (n).**
+
+[Source](https://doi.org/10.1109/JSTARS.2026.3677226) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 

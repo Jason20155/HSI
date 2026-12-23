@@ -8,7 +8,7 @@
 
 **DisentangledMamba: Decoupling spectral-spatial dependencies for hyperspectral image classification**  
 J. S. Liao, L. G. Wang · IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026  
-[Paper](https://doi.org/10.1109/JSTARS.2026.3711103) · [Model source](DisentangledMamba.py) · [Results](#published-results) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
+[Paper](https://doi.org/10.1109/JSTARS.2026.3711103) · [Model source](DisentangledMamba.py) · [Results](#published-results) · [Classification maps](#classification-maps) · [Linux installation](#linux-installation) · [Quick start](#quick-start) · [Citation](#citation)
 
 ## Overview
 
@@ -41,6 +41,14 @@ The [paper](https://doi.org/10.1109/JSTARS.2026.3711103) reports the following r
 | Pavia University | 3% | 98.81 | 97.81 | 98.43 | IV |
 
 OA = overall accuracy; AA = average class accuracy. For Pavia University, the paper lists 3% for training, 3% for validation and 90% for testing. These add to 96%; only the stated training share is used here.
+
+## Classification maps
+
+[![Classification maps for Houston2013. DisentangledMamba is shown in panel (o).](assets/classification.jpg)](assets/classification.jpg)
+
+**Figure 2. Houston2013 — DisentangledMamba in panel (o).**
+
+[Source](https://doi.org/10.1109/JSTARS.2026.3711103) · J. Liao & L. Wang · © 2026 The Authors · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Linux installation
 
